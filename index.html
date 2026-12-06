@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>JASONBOOK ✨ - Connecte-toi avec le monde</title>
+<script>try{if(localStorage.getItem('jasonbook_uid')&&!/changer=1/.test(location.search))location.replace('feed.html')}catch(e){}</script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://starlink-investit-default-rtdb.firebaseio.com" crossorigin>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -309,10 +312,23 @@ body{background:var(--noir);min-height:100vh;color:var(--txt);background-image:r
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, onValue, get, set, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getDatabase, ref, get, set, update, query, orderByChild, equalTo, limitToFirst } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 const firebaseConfig = { apiKey: "AIzaSyA24pBo8mBWiZssPtep--MMBdB7c8_Lu4U", authDomain: "starlink-investit.firebaseapp.com", databaseURL: "https://starlink-investit-default-rtdb.firebaseio.com", projectId: "starlink-investit", storageBucket: "starlink-investit.firebasestorage.app", messagingSenderId: "807081599583", appId: "1:807081599583:web:e00ec3959bc4acdae031ea" };
 const app = initializeApp(firebaseConfig); const db = getDatabase(app);
-if(localStorage.getItem('jasonbook_uid')) location.href='feed.html';
+const LS=localStorage;
+// Cherche un utilisateur via un champ (requête ciblée, pas de téléchargement de toute la branche)
+const trouverPar=async(champ,val)=>{ if(!val) return null; const s=await get(query(ref(db,'jasonbook/users'),orderByChild(champ),equalTo(val),limitToFirst(5))); return s.exists()?Object.values(s.val()):[]; };
+const trouverUsers=async(ident)=>{ const [a,b]=await Promise.all([trouverPar('email',ident),trouverPar('phone',ident)]); return [...(a||[]),...(b||[])]; };
+// Enregistre la session + les dernières informations du profil (sans mot de passe)
+const sauverSession=(u)=>{
+  LS.setItem('jasonbook_uid',u.uid);
+  LS.setItem('jasonbook_nom',u.nomComplet||'');
+  LS.setItem('jasonbook_photo',u.photoProfil||'');
+  LS.setItem('jasonbook_pays',u.pays||'');
+  LS.setItem('jasonbook_ville',u.ville||'');
+  const {password,...pub}=u;
+  try{LS.setItem('jasonbook_profil_cache',JSON.stringify({...pub,derniereConnexion:Date.now()}));}catch(e){}
+};
 window.showLogin=()=>{ document.getElementById('boxLogin').style.display="block"; document.getElementById('boxSignup').style.display="none"; };
 window.showSignup=()=>{ document.getElementById('boxLogin').style.display="none"; document.getElementById('boxSignup').style.display="block"; };
 window.sInscrire=async()=>{
@@ -335,24 +351,19 @@ window.sInscrire=async()=>{
   if(pass!==pass2){ msg.style.color="red"; msg.innerText="Les mots de passe ne correspondent pas"; return; }
   document.getElementById('btnSignup').disabled=true; msg.style.color="#A1A1AA"; msg.innerText="Création du compte...";
   try{
-    const snap=await get(ref(db,'jasonbook/users')); const users=snap.val()||{};
-    for(const u of Object.values(users)){
-      if(phone && u.phone===phone){ msg.style.color="red"; msg.innerText="Ce téléphone est déjà utilisé"; document.getElementById('btnSignup').disabled=false; return; }
-      if(email && u.email===email){ msg.style.color="red"; msg.innerText="Cet email est déjà utilisé"; document.getElementById('btnSignup').disabled=false; return; }
-    }
+    const [dp,de]=await Promise.all([trouverPar('phone',phone),trouverPar('email',email)]);
+    if(dp&&dp.length){ msg.style.color="red"; msg.innerText="Ce téléphone est déjà utilisé"; document.getElementById('btnSignup').disabled=false; return; }
+    if(de&&de.length){ msg.style.color="red"; msg.innerText="Cet email est déjà utilisé"; document.getElementById('btnSignup').disabled=false; return; }
     const uid='user_'+Date.now()+'_'+Math.floor(Math.random()*9999);
     const nomComplet=prenom+" "+nom;
-    await set(ref(db,'jasonbook/users/'+uid),{
+    const nouveau={
       uid:uid, prenom:prenom, nom:nom, nomComplet:nomComplet, dateNaissance:dateNaissance,
       phone:phone, email:email, pays:pays, ville:ville, activite:activite||"Membre JASONBOOK",
       bio:"Salut ! Je suis sur JASONBOOK 🌍", photoProfil:"", photoCouverture:"",
       password:pass, dateInscription:new Date().toLocaleDateString(), timestamp:Date.now()
-    });
-    localStorage.setItem('jasonbook_uid', uid);
-    localStorage.setItem('jasonbook_nom', nomComplet);
-    localStorage.setItem('jasonbook_photo', "");
-    localStorage.setItem('jasonbook_pays', pays);
-    localStorage.setItem('jasonbook_ville', ville);
+    };
+    await set(ref(db,'jasonbook/users/'+uid),nouveau);
+    sauverSession(nouveau);
     msg.style.color="#4ADE80"; msg.innerText="Bienvenue sur JASONBOOK ! 🎉";
     setTimeout(()=> location.href='feed.html', 800);
   }catch(e){ msg.style.color="red"; msg.innerText="Erreur : "+e.message; document.getElementById('btnSignup').disabled=false; }
@@ -364,17 +375,11 @@ window.seConnecter=async()=>{
   if(!ident || !pass){ msg.style.color="red"; msg.innerText="Remplis identifiant et mot de passe"; return; }
   document.getElementById('btnLogin').disabled=true; msg.style.color="#A1A1AA"; msg.innerText="Connexion...";
   try{
-    const snap=await get(ref(db,'jasonbook/users')); const users=snap.val()||{};
-    let trouve=null;
-    for(const u of Object.values(users)){
-      if(((u.phone||"").toLowerCase()===ident || (u.email||"").toLowerCase()===ident) && u.password===pass){ trouve=u; break; }
-    }
+    const liste=await trouverUsers(ident);
+    const trouve=liste.find(u=>u.password===pass)||null;
     if(!trouve){ msg.style.color="red"; msg.innerText="Identifiant ou mot de passe incorrect"; document.getElementById('btnLogin').disabled=false; return; }
-    localStorage.setItem('jasonbook_uid', trouve.uid);
-    localStorage.setItem('jasonbook_nom', trouve.nomComplet);
-    localStorage.setItem('jasonbook_photo', trouve.photoProfil||"");
-    localStorage.setItem('jasonbook_pays', trouve.pays||"");
-    localStorage.setItem('jasonbook_ville', trouve.ville||"");
+    sauverSession(trouve);
+    update(ref(db,'jasonbook/users/'+trouve.uid),{derniereConnexion:Date.now()}).catch(()=>{});
     msg.style.color="#4ADE80"; msg.innerText="Bienvenue "+trouve.prenom+" !";
     setTimeout(()=> location.href='feed.html', 600);
   }catch(e){ msg.style.color="red"; msg.innerText="Erreur : "+e.message; document.getElementById('btnLogin').disabled=false; }
@@ -382,9 +387,8 @@ window.seConnecter=async()=>{
 window.motDePasseOublie=()=>{
   const ident=prompt("Entre ton téléphone ou email :");
   if(!ident) return;
-  get(ref(db,'jasonbook/users')).then(snap=>{
-    const users=snap.val()||{}; let trouve=null;
-    for(const u of Object.values(users)){ if((u.phone||"").toLowerCase()===ident.toLowerCase() || (u.email||"").toLowerCase()===ident.toLowerCase()){ trouve=u; break; } }
+  trouverUsers(ident.trim().toLowerCase()).then(l=>{
+    const trouve=l[0];
     if(trouve) alert("Ton mot de passe est : "+trouve.password+"\n\nNote-le bien !");
     else alert("Aucun compte trouvé avec cet identifiant");
   });
