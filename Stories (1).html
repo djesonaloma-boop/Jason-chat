@@ -2,76 +2,102 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JASONBOOK - Stories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>JASONBOOK ✨ - Stories</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f0f2f5}
-header{background:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;position:sticky;top:0;z-index:20;box-shadow:0 1px 6px rgba(0,0,0,.1)}
-.logo{display:flex;align-items:center;gap:7px;font-weight:900;color:#1877F2;font-size:21px;cursor:pointer}
-.logo span{width:34px;height:34px;background:#1877F2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
-.logo i{color:#FFD700;font-style:normal}
-header .search{flex:1;background:#f0f2f5;border:none;padding:11px 15px;border-radius:20px;font-size:14px;outline:none;cursor:pointer}
-.icons{display:flex;gap:6px;align-items:center}
-.icons a{width:40px;height:40px;background:#f0f2f5;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:19px}
-.avatar{width:40px;height:40px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex-shrink:0;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#0A0A0F;color:#fff;min-height:100vh;padding-bottom:92px;overflow-x:hidden}
+:root{--violet:#7C3AED;--violet2:#A855F7;--or:#FFC107;--or2:#FF9800;--carte:#16161F;--ligne:#26262F;--gris:#A1A1AA}
+/* HEADER PRO */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.96);padding:12px 14px;border-bottom:1px solid var(--ligne);display:flex;align-items:center;gap:10px}
+.logo{font-size:21px;font-weight:900;white-space:nowrap}
+.logo i{color:var(--or);font-style:normal}
+.logo small{display:block;font-size:8px;color:var(--gris);letter-spacing:1.2px}
+.search{flex:1;background:#1F1F2E;border:1px solid var(--ligne);border-radius:999px;padding:9px 14px;display:flex;gap:6px;align-items:center;color:var(--gris);font-size:13px;cursor:pointer}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;flex-shrink:0;cursor:pointer}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.wrap{max-width:900px;margin:16px auto;padding:0 12px}
-.wrap h1{font-size:24px;margin-bottom:12px}
-.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
-.s-card{width:120px;flex-shrink:0;height:200px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;background:#ddd}
-.s-card img{width:100%;height:100%;object-fit:cover}
-.s-card .overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.8))}
-.s-card .name{position:absolute;bottom:10px;left:8px;right:8px;color:#fff;font-weight:700;font-size:13px}
-.s-card .av{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;border:3px solid #1877F2;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.wrap{max-width:900px;margin:14px auto;padding:0 14px}
+.head{display:flex;align-items:center;justify-content:space-between}
+.head h1{font-size:22px}
+.head small{color:var(--gris);font-size:13px;display:block;margin-top:2px}
+.btn-add{background:linear-gradient(135deg,var(--or),var(--or2));color:#000;border:none;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0}
+/* STORIES GRID PRO */
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.s-card{height:215px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;background:#222;border:1px solid var(--ligne)}
+.s-card img,.s-card video{width:100%;height:100%;object-fit:cover}
+.s-card .overlay{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.8))}
+.s-card .name{position:absolute;bottom:10px;left:9px;right:9px;color:#fff;font-weight:700;font-size:13px;line-height:1.3}
+.s-card .av{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;border:3px solid var(--or);background:#111;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
 .s-card .av img{width:100%;height:100%;object-fit:cover}
-.s-card.add{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed #ccc}
-.s-card.add .plus{width:44px;height:44px;background:#1877F2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
-.s-card.add p{font-size:13px;font-weight:700;color:#555}
-.empty{text-align:center;color:#65676b;padding:40px 10px;background:#fff;border-radius:12px;margin-top:14px}
-.empty .big{font-size:50px}
-/* Viewer */
+.s-card.add{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(255,193,7,.12));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px dashed rgba(168,85,247,.5)}
+.s-card.add .plus{width:54px;height:54px;background:linear-gradient(135deg,var(--violet),var(--or));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 20px rgba(124,58,237,.4)}
+.s-card.add p{font-size:13px;font-weight:700}
+.s-card.add small{color:var(--gris);font-size:11px}
+.empty{text-align:center;color:var(--gris);padding:30px 10px;background:var(--carte);border-radius:20px;margin-top:14px;border:1px solid var(--ligne)}
+.empty .big{font-size:44px}
+/* VIEWER PLEIN ECRAN PRO */
 .viewer{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .viewer.open{display:flex}
-.viewer .bars{display:flex;gap:4px;width:100%;max-width:400px;margin-bottom:12px}
-.viewer .bars .bar{flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}
+.viewer .bars{display:flex;gap:4px;width:100%;max-width:420px;margin-bottom:12px}
+.viewer .bars .bar{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:999px;overflow:hidden}
 .viewer .bars .bar .fill{height:100%;background:#fff;width:0%}
 .viewer .bars .bar.done .fill{width:100%}
-.viewer img,.viewer video{max-width:100%;max-height:75vh;border-radius:12px;object-fit:contain}
-.viewer .topbar{width:100%;max-width:400px;display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
+.viewer img,.viewer video{max-width:100%;max-height:72vh;border-radius:14px;object-fit:contain}
+.viewer .topbar{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
 .viewer .topbar .info{flex:1}.viewer .topbar small{color:#ccc}
-.viewer .caption{color:#fff;margin-top:12px;text-align:center;max-width:400px}
-.viewer .close{position:absolute;top:14px;right:16px;color:#fff;font-size:28px;background:none;border:none;cursor:pointer}
-.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.viewer .caption{color:#fff;margin-top:12px;text-align:center;max-width:420px;line-height:1.5}
+.viewer .close{position:absolute;top:14px;right:16px;color:#fff;font-size:22px;background:rgba(255,255,255,.18);border:none;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:10}
+.viewer .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
 .viewer .prev{left:10px}.viewer .next{right:10px}
 .viewer .actions{display:flex;gap:10px;margin-top:14px}
-.viewer .actions button{border:none;padding:10px 16px;border-radius:20px;font-weight:700;cursor:pointer}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:110;padding:16px}
+.viewer .actions button{border:none;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;background:#fff;color:#111}
+.viewer .actions button:last-child{background:rgba(255,255,255,.15);color:#fff}
+/* MODAL ADD */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:110;padding:16px}
 .modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:420px;border-radius:14px;padding:20px}
-.modal-box textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;margin-top:8px;font-size:14px;min-height:70px}
-.modal-box img{width:100%;border-radius:10px;margin-top:10px;max-height:240px;object-fit:cover}
-.bottom-nav{display:none}
-@media(max-width:800px){.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;justify-content:space-around;padding:12px;box-shadow:0 -1px 6px rgba(0,0,0,.1);z-index:30}.bottom-nav a{text-decoration:none;font-size:22px}.wrap{padding-bottom:70px}}
+.modal-box{background:var(--carte);color:#fff;width:100%;max-width:420px;border-radius:20px;padding:22px;border:1px solid var(--ligne)}
+.modal-box h2{text-align:center}
+.modal-box textarea{width:100%;padding:12px;border:1.5px solid var(--ligne);border-radius:12px;margin-top:10px;font-size:14px;min-height:70px;outline:none;background:#2A2A35;color:#fff;resize:none}
+.modal-box textarea::placeholder{color:#888}
+.modal-box img{width:100%;border-radius:12px;margin-top:10px;max-height:240px;object-fit:cover}
+/* BOTTOM NAV JASONBOOK */
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(10,10,15,.96);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ligne)}
+.bottom button{background:none;border:none;color:#888;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:10px;font-weight:700}
+.bottom button.active{color:var(--or)}
+.bottom button span{font-size:22px}
+.bottom .centre{width:52px;height:52px;border-radius:50%;margin-top:-30px;background:linear-gradient(135deg,var(--violet),var(--or));display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;border:4px solid #0A0A0F}
+/* BOUTON FLOTTANT AJOUTER STORY - TOUJOURS VISIBLE */
+.fab-add{position:fixed;bottom:100px;right:16px;z-index:90;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#7C3AED,#FFC107);color:#fff;font-size:30px;font-weight:900;box-shadow:0 8px 25px rgba(124,58,237,.6);display:flex;align-items:center;justify-content:center}
+.fab-add:active{transform:scale(.92)}
 </style>
-<link rel="stylesheet" href="Assets/theme.css">
-<script src="Assets/theme.js"></script>
 </head>
 <body>
 
-<header>
-<div class="logo" onclick="location.href='feed.html'"><span>J</span>JASON<i>BOOK</i></div>
-<input class="search" placeholder="Rechercher" onclick="location.href='recherche.html'" readonly>
-<div class="icons"><a href="notifications.html">🔔</a><a href="messages.html">💬</a><div class="avatar" id="myAvatar" onclick="location.href='profil.html'">?</div></div>
-</header>
-
-<div class="wrap">
-<h1>✨ Stories</h1>
-<div class="row" id="row"></div>
-<div class="empty" id="emptyBox" style="display:none"><div class="big">✨</div><h3>Aucune story pour le moment</h3><p>Sois le premier à publier une story ! Elle disparaît après 24h.</p></div>
+<div class="top">
+<div class="logo" onclick="location.href='feed.html'">JASON<i>BOOK</i> ✨<small>MADE IN KINSHASA</small></div>
+<div class="search" onclick="location.href='recherche.html'">🔍 <span>Chercher...</span></div>
+<div class="avatar" id="myAvatarTop" onclick="location.href='profil.html'">?</div>
 </div>
 
-<nav class="bottom-nav"><a href="feed.html">🏠</a><a href="amis.html">👥</a><a href="creer-post.html">➕</a><a href="stories.html">✨</a><a href="profil.html">👤</a></nav>
+<div class="wrap">
+<div class="head">
+<div><h1>Stories ✨</h1><small>Elles disparaissent après 24h</small></div>
+<button class="btn-add" onclick="ouvrirAdd()">➕ Ma story</button>
+</div>
+<div class="row" id="row"></div>
+<div class="empty" id="emptyBox" style="display:none"><div class="big">✨</div><h3 style="color:#fff;margin:8px 0">Aucune story pour le moment</h3><p>Sois le premier à publier une story ! Elle disparaît après 24h.</p></div>
+</div>
+
+<div class="bottom">
+<button onclick="location.href='feed.html'"><span>🏠</span>Accueil</button>
+<button onclick="location.href='amis.html'"><span>👥</span>Amis</button>
+<button onclick="location.href='creer-post.html'"><span class="centre">+</span></button>
+<button onclick="location.href='messages.html'"><span>💬</span>Messages</button>
+<button onclick="location.href='profil.html'"><span>👤</span>Moi</button>
+</div>
+
+<!-- BOUTON AJOUTER STORY FLOTTANT -->
+<button class="fab-add" onclick="ouvrirAdd()">+</button>
 
 <div class="viewer" id="viewer">
 <button class="close" onclick="fermerViewer()">✕</button>
@@ -85,13 +111,13 @@ header .search{flex:1;background:#f0f2f5;border:none;padding:11px 15px;border-ra
 </div>
 
 <div class="modal" id="modalAdd"><div class="modal-box">
-<h2>Nouvelle story</h2>
-<button style="width:100%;padding:12px;border:2px dashed #ccc;background:#fff;border-radius:10px;cursor:pointer;margin-top:10px" onclick="document.getElementById('storyFile').click()">📷 Choisir photo / vidéo</button>
+<h2>✨ Nouvelle story</h2>
+<button style="width:100%;padding:13px;border:2px dashed #4A4A5A;background:#2A2A35;color:#fff;border-radius:12px;cursor:pointer;margin-top:14px;font-weight:700" onclick="document.getElementById('storyFile').click()">📷 Choisir photo / vidéo</button>
 <input type="file" id="storyFile" accept="image/*,video/*" style="display:none">
 <img id="storyPreview" style="display:none">
 <textarea id="storyText" placeholder="Ajoute un texte à ta story... (optionnel)"></textarea>
-<button style="width:100%;padding:13px;background:#1877F2;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px" onclick="publierStory()">Publier la story</button>
-<button style="width:100%;padding:12px;background:#e4e6eb;border:none;border-radius:10px;font-weight:700;cursor:pointer;margin-top:8px" onclick="fermerAdd()">Annuler</button>
+<button style="width:100%;padding:13px;background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border:none;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px" onclick="publierStory()">Publier la story</button>
+<button style="width:100%;padding:12px;background:#2A2A35;color:#fff;border:none;border-radius:999px;font-weight:700;cursor:pointer;margin-top:8px" onclick="fermerAdd()">Annuler</button>
 </div></div>
 
 <script type="module">
@@ -102,9 +128,8 @@ const app = initializeApp(firebaseConfig); const db = getDatabase(app);
 const uid = localStorage.getItem('jasonbook_uid'); if(!uid) location.href='index.html';
 const monNom = localStorage.getItem('jasonbook_nom')||"";
 const maPhoto = localStorage.getItem('jasonbook_photo')||"";
-document.getElementById('myAvatar').innerHTML = maPhoto ? `<img src="${maPhoto}">` : monNom.charAt(0).toUpperCase();
+document.getElementById('myAvatarTop').innerHTML = maPhoto ? `<img src="${maPhoto}">` : monNom.charAt(0).toUpperCase();
 let stories=[], groupe=[], indexGroupe=0, indexStory=0, mediaTemp="", typeMediaTemp="photo", progressInt=null;
-
 function grouper(){
   const parAuteur={};
   stories.forEach(s=>{ if(!parAuteur[s.auteurUid]) parAuteur[s.auteurUid]=[]; parAuteur[s.auteurUid].push(s); });
@@ -113,12 +138,12 @@ function grouper(){
 function rendre(){
   grouper(); const row=document.getElementById('row'); row.innerHTML="";
   const add=document.createElement('div'); add.className='s-card add'; add.onclick=ouvrirAdd;
-  add.innerHTML=`<div class="plus">+</div><p>Ma story</p>`; row.appendChild(add);
+  add.innerHTML=`<div class="plus">+</div><p>Ma story</p><small>Publier en 24h</small>`; row.appendChild(add);
   document.getElementById('emptyBox').style.display=groupe.length?'none':'block';
   groupe.forEach((g,gi)=>{
     const s=g[0]; const div=document.createElement('div'); div.className='s-card'; div.onclick=()=>ouvrirViewer(gi,0);
     const media=s.type==='video' ? `<video src="${s.media}" style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${s.media}">`;
-    div.innerHTML=`${media}<div class="overlay"></div><div class="av">${s.photoAuteur?`<img src="${s.photoAuteur}">`:(s.auteurNom||"?").charAt(0)}</div><div class="name">${s.auteurNom||""} • ${g.length} story${g.length>1?'s':''}</div>`;
+    div.innerHTML=`${media}<div class="overlay"></div><div class="av"><span>${s.photoAuteur?`<img src="${s.photoAuteur}">`:(s.auteurNom||"?").charAt(0)}</span></div><div class="name">${s.auteurNom||""} • ${g.length} story${g.length>1?'s':''}</div>`;
     row.appendChild(div);
   });
 }
@@ -146,7 +171,6 @@ function afficherStory(){
   const img=document.getElementById('vImg'), vid=document.getElementById('vVideo');
   if(s.type==='video'){ img.style.display='none'; vid.style.display='block'; vid.src=s.media; vid.play(); }
   else { vid.style.display='none'; vid.pause(); img.style.display='block'; img.src=s.media; }
-  // Barre de progression 5 secondes
   clearInterval(progressInt); let w=0;
   progressInt=setInterval(()=>{ w+=2; const b=document.getElementById('bar-'+indexStory); if(b) b.style.width=w+"%"; if(w>=100){ clearInterval(progressInt); storySuiv(); } },100);
 }
@@ -164,7 +188,6 @@ window.storyPrec=()=>{
 };
 window.repondreStory=()=>{ const s=groupe[indexGroupe][indexStory]; location.href='messages.html?uid='+s.auteurUid; };
 window.supprimerStory=async()=>{ const s=groupe[indexGroupe][indexStory]; if(!confirm("Supprimer cette story ?")) return; await remove(ref(db,'jasonbook/stories/'+s.id)); fermerViewer(); };
-
 onValue(ref(db,'jasonbook/stories'), s=>{
   const d=s.val(); const now=Date.now();
   if(!d){ stories=[]; rendre(); return; }
