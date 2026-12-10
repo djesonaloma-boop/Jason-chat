@@ -1,1519 +1,1211 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#050914">
-<meta name="description" content="JASONBOOK - Réseau social Made in Kinshasa">
-<title>JASONBOOK ✨ - Fil</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100b20">
+<meta name="description" content="JASONBOOK - Le réseau social made in Kinshasa.">
+<title>JASONBOOK ✨ | Fil d'actualité</title>
 
 <style>
 :root{
-  --bg:#050914;
-  --card:#0c1527;
-  --card2:#111f36;
-  --cyan:#00d4ff;
-  --blue:#0077ff;
-  --violet:#7955ff;
-  --gold:#d8ad4c;
-  --text:#f5f8ff;
-  --muted:#8d9bb3;
-  --line:#1c2b43;
-  --danger:#ff4568;
+  --bg:#0d0918;
+  --panel:#171126;
+  --panel2:#211833;
+  --purple:#8b5cf6;
+  --purple2:#6d28d9;
+  --gold:#e6bd65;
+  --text:#f7f2ff;
+  --muted:#a99dbb;
+  --border:rgba(255,255,255,.09);
+  --danger:#ff5277;
 }
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-html{overflow-x:hidden;scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
+  margin:0;
   background:var(--bg);
   color:var(--text);
-  min-height:100vh;
-  padding:68px 0 90px;
-  overflow-x:hidden;
-  -webkit-tap-highlight-color:transparent;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;
+  padding-bottom:75px;
 }
 button,input,textarea{font:inherit}
-button{cursor:pointer;touch-action:manipulation}
-img{max-width:100%}
-
-.header{
-  position:fixed;
-  top:0;left:0;right:0;
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{
   height:60px;
-  z-index:100;
-  background:#080f1d;
-  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(13,9,24,.97);
+  border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
-  gap:9px;
-  padding:0 12px;
+  justify-content:space-between;
+  padding:0 15px;
 }
 .logo{
-  flex:1;
-  font-size:20px;
-  font-weight:950;
-  letter-spacing:-.8px;
-  cursor:pointer;
-}
-.logo span{color:var(--cyan)}
-.logo small{
-  display:block;
-  color:var(--muted);
-  font-size:8px;
-  letter-spacing:2px;
-}
-.top-btn{
-  width:38px;height:38px;
-  flex-shrink:0;
-  border:1px solid var(--line);
-  background:var(--card2);
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:-1px;
   color:white;
-  border-radius:12px;
+}
+.logo span{color:var(--gold)}
+.top-actions{display:flex;gap:9px}
+.icon-btn{
+  width:38px;height:38px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--panel);
+  color:white;
+  display:grid;place-items:center;
   font-size:18px;
   position:relative;
 }
 .dot{
-  position:absolute;
-  top:-5px;right:-5px;
-  min-width:17px;height:17px;
-  border-radius:20px;
+  width:8px;height:8px;
   background:var(--danger);
-  border:2px solid var(--bg);
-  font-size:9px;
-  display:none;
-  align-items:center;
-  justify-content:center;
+  border-radius:50%;
+  position:absolute;
+  top:6px;right:6px;
 }
-
-.wrap{
+.container{
   width:100%;
   max-width:650px;
   margin:auto;
-  padding:0 11px;
+  padding:12px;
 }
-.tabs{
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:5px 0 12px;
-  scrollbar-width:none;
+.welcome{
+  padding:16px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#32165c,#171126 75%);
+  border:1px solid rgba(230,189,101,.2);
+  margin-bottom:13px;
 }
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{
-  white-space:nowrap;
-  flex-shrink:0;
-  background:var(--card);
-  border:1px solid var(--line);
-  color:var(--muted);
-  padding:9px 14px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:750;
+.welcome h2{margin:0 0 5px;font-size:19px}
+.welcome p{margin:0;color:#d0c4df;font-size:12px}
+.made{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  margin-top:10px;
 }
-.tabs button.active{
-  background:var(--cyan);
-  color:#00101b;
-  border-color:var(--cyan);
-}
-
 .stories{
   display:flex;
-  gap:13px;
+  gap:12px;
   overflow-x:auto;
-  padding:4px 0 13px;
+  padding:12px 2px;
   scrollbar-width:none;
+  margin-bottom:12px;
 }
 .stories::-webkit-scrollbar{display:none}
 .story{
-  flex-shrink:0;
-  width:67px;
+  flex:0 0 67px;
   text-align:center;
+  font-size:11px;
+  color:var(--muted);
   cursor:pointer;
 }
-.story-circle{
-  width:62px;height:62px;
-  margin:auto;
+.story-ring{
+  width:59px;height:59px;
   padding:3px;
   border-radius:50%;
-  background:linear-gradient(135deg,var(--cyan),var(--violet),var(--gold));
+  margin:0 auto 6px;
+  background:linear-gradient(135deg,var(--gold),var(--purple));
 }
-.story-inner{
+.story-ring img,.story-ring .letter{
   width:100%;height:100%;
   border-radius:50%;
-  border:3px solid var(--bg);
-  background:var(--card2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:23px;
-  overflow:hidden;
-}
-.story-inner img{
-  width:100%;height:100%;
   object-fit:cover;
+  background:var(--panel2);
+  display:grid;place-items:center;
+  border:2px solid var(--bg);
 }
-.story b{
-  display:block;
-  margin-top:5px;
-  font-size:10px;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
+.story-add{
+  display:grid;place-items:center;
+  font-size:25px;color:var(--gold);
 }
-.story.add .story-circle{
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-}
-
-.create,.post,.empty{
-  background:var(--card);
-  border:1px solid var(--line);
+.composer,.post,.section-card{
+  background:var(--panel);
+  border:1px solid var(--border);
   border-radius:17px;
-  margin:10px 0;
-  padding:13px;
+  margin-bottom:13px;
+  overflow:hidden;
 }
-.create-top,.post-head{
+.composer{padding:13px}
+.composer-top{
   display:flex;
-  align-items:center;
   gap:10px;
+  align-items:center;
 }
 .avatar{
   width:42px;height:42px;
   flex-shrink:0;
   border-radius:50%;
-  background:linear-gradient(135deg,var(--blue),var(--violet));
+  object-fit:cover;
+  background:linear-gradient(135deg,var(--purple),#3d2460);
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+  color:white;
+  overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.composer textarea{
+  flex:1;
+  min-width:0;
+  resize:none;
+  height:43px;
+  padding:12px;
+  border-radius:13px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  outline:none;
+}
+.composer-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+  gap:8px;
+}
+.action-light{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:8px 5px;
+}
+.primary{
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  border:0;
+  border-radius:11px;
+  color:white;
+  padding:10px 17px;
+  font-weight:bold;
+}
+.primary:disabled{opacity:.5}
+.file-label{
+  color:var(--gold);
+  padding:8px 5px;
+  cursor:pointer;
+}
+#photoPreview{
+  display:none;
+  width:100%;
+  max-height:220px;
+  object-fit:cover;
+  margin-top:10px;
+  border-radius:12px;
+}
+.feed-heading{
   display:flex;
   align-items:center;
-  justify-content:center;
-  font-weight:900;
-  overflow:hidden;
+  justify-content:space-between;
+  margin:17px 3px 10px;
 }
-.avatar img{
-  width:100%;height:100%;
-  object-fit:cover;
-}
-.create input{
-  flex:1;
-  min-width:0;
-  border:1px solid var(--line);
-  border-radius:30px;
-  padding:12px 15px;
-  color:white;
-  background:var(--card2);
-  outline:none;
-}
-.create input::placeholder{color:var(--muted)}
-.create-actions{
-  display:flex;
-  gap:7px;
-  margin-top:11px;
-}
-.create-actions button{
-  flex:1;
-  background:var(--card2);
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:10px 3px;
-  font-size:11px;
-  font-weight:750;
-}
-
-.post{
-  overflow:hidden;
+.feed-heading h3{margin:0;font-size:16px}
+.feed-heading span{font-size:11px;color:var(--muted)}
+.post-head{
   padding:13px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
-.post-head .info{
-  flex:1;
-  min-width:0;
-}
-.post-head .info b{
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-.post-head small{
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  margin-top:3px;
+.post-user{flex:1;min-width:0}
+.post-user strong{display:block;font-size:13px}
+.post-user small{color:var(--muted);font-size:11px}
+.post-menu{
+  border:0;background:transparent;color:var(--muted);
+  font-size:21px;padding:5px;
 }
 .post-text{
+  padding:0 13px 12px;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  line-height:1.55;
-  font-size:14px;
-  margin:12px 0;
+  line-height:1.5;
 }
 .post-media{
-  overflow:hidden;
-  border-radius:13px;
-  background:#080f1d;
-}
-.post-media img{
   display:block;
   width:100%;
   max-height:430px;
   object-fit:cover;
+  background:#080611;
 }
-.post-media video{
-  width:100%;
-  max-height:430px;
-  display:block;
-}
-.counts{
+.post-stats{
   display:flex;
-  gap:12px;
-  padding:10px 3px 5px;
+  justify-content:space-between;
+  padding:10px 13px;
+  color:var(--muted);
   font-size:11px;
-  color:var(--muted);
 }
-.counts span{cursor:pointer}
-.actions{
+.post-actions{
   display:flex;
-  gap:6px;
-  margin-top:6px;
+  border-top:1px solid var(--border);
+  padding:5px;
 }
-.actions button{
+.post-actions button{
   flex:1;
-  min-width:0;
-  background:var(--card2);
-  border:0;
-  color:#cbd6e8;
   padding:10px 2px;
-  border-radius:10px;
-  font-size:10px;
-  font-weight:750;
-}
-.actions button.liked,.actions button.fav{
-  color:var(--cyan);
-}
-.loading,.empty{
-  text-align:center;
-  padding:25px 10px;
+  background:transparent;
   color:var(--muted);
-}
-.empty h3{color:white;margin:10px}
-.empty button,.primary{
   border:0;
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-  color:#00101b;
-  padding:12px 18px;
-  border-radius:12px;
-  font-weight:850;
-}
-
-.comments{
-  display:none;
-  border-top:1px solid var(--line);
-  margin-top:12px;
-  padding-top:12px;
-}
-.comments.open{display:block}
-.comment{
-  display:flex;
-  gap:8px;
-  margin-bottom:10px;
-}
-.comment .avatar{
-  width:32px;height:32px;
   font-size:12px;
 }
-.bubble{
-  background:var(--card2);
-  border-radius:12px;
-  padding:9px 11px;
-  flex:1;
-  min-width:0;
+.post-actions button.active{color:var(--gold)}
+.post-actions button:active{opacity:.6}
+.empty{
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
 }
-.bubble b{font-size:11px}
-.bubble p{
-  font-size:13px;
-  margin-top:3px;
-  overflow-wrap:anywhere;
+.empty b{display:block;color:white;margin-bottom:7px}
+.loader{
+  padding:20px;text-align:center;
+  color:var(--muted);font-size:12px;
 }
-.comment-input{
-  display:flex;
-  gap:7px;
-  margin-top:10px;
-}
-.comment-input input{
-  flex:1;
-  min-width:0;
-  background:var(--card2);
-  border:1px solid var(--line);
-  color:white;
-  border-radius:30px;
-  padding:11px;
-  outline:none;
-}
-.comment-input button{
-  width:40px;
-  border:0;
-  border-radius:50%;
-  color:#00101b;
-  background:var(--cyan);
-}
-
-.bottom{
+.bottom-nav{
   position:fixed;
   bottom:0;left:0;right:0;
-  z-index:90;
-  background:#080f1df5;
-  border-top:1px solid var(--line);
+  z-index:60;
+  height:65px;
   display:flex;
   justify-content:space-around;
   align-items:center;
-  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(19,13,32,.98);
+  border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom);
 }
-.bottom button{
-  background:none;
-  border:0;
+.nav-item{
+  flex:1;
+  text-align:center;
   color:var(--muted);
   font-size:10px;
-  font-weight:750;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:3px;
+  cursor:pointer;
 }
-.bottom button span{font-size:21px}
-.bottom button.active{color:var(--cyan)}
-.bottom .centre{
-  width:47px;height:47px;
-  margin-top:-25px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
-  color:#00101b;
-  border:4px solid var(--bg);
-  font-size:26px;
-}
-
-.overlay,.modal{
+.nav-item span{display:block;font-size:20px;margin-bottom:3px}
+.nav-item.active{color:var(--gold)}
+.modal{
+  display:none;
   position:fixed;
   inset:0;
-  z-index:200;
-  background:#000b;
-  display:none;
-}
-.overlay.open,.modal.open{display:block}
-.menu{
-  position:fixed;
-  top:0;right:0;bottom:0;
-  z-index:201;
-  width:270px;
-  max-width:84vw;
-  padding:15px 12px;
-  overflow:auto;
-  background:#0b1425;
-  border-left:1px solid var(--line);
-  transform:translateX(100%);
-  transition:transform .18s ease;
-}
-.menu.open{transform:translateX(0)}
-.menu-head{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  border-bottom:1px solid var(--line);
-  padding:5px 0 15px;
-}
-.menu-head .info{flex:1;min-width:0}
-.menu-head b{font-size:13px}
-.menu-head small{display:block;color:var(--muted);font-size:11px}
-.menu-head button{
-  width:30px;height:30px;
-  border:0;border-radius:50%;
-  background:var(--card2);
-  color:white;
-}
-.menu-title{
-  color:var(--cyan);
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:1px;
-  padding:17px 7px 7px;
-}
-.menu-item{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:11px;
-  margin:2px 0;
-  background:none;
-  color:#e8efff;
-  border:0;
-  border-radius:10px;
-  text-align:left;
-  font-size:12px;
-  font-weight:650;
-}
-.menu-item:active{background:var(--card2)}
-.menu-item .ico{font-size:18px;width:24px}
-.menu-item.danger{color:#ff8196}
-
-.modal{
-  z-index:300;
-  display:none;
-  align-items:center;
+  z-index:100;
+  background:rgba(0,0,0,.8);
+  align-items:flex-end;
   justify-content:center;
-  padding:15px;
 }
-.modal.open{display:flex}
+.modal.show{display:flex}
 .modal-box{
   width:100%;
-  max-width:420px;
+  max-width:650px;
   max-height:85vh;
-  overflow:auto;
-  padding:18px;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:#0d182a;
+  overflow-y:auto;
+  background:var(--panel);
+  border-radius:20px 20px 0 0;
+  padding:17px;
+  border:1px solid var(--border);
 }
-.modal-box h3{margin-bottom:12px}
-.modal-box textarea{
-  width:100%;
-  min-height:80px;
-  background:var(--card2);
-  color:white;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-}
-.modal-box button{
-  width:100%;
-  padding:12px;
-  border:0;
-  border-radius:11px;
-  margin-top:9px;
-  font-weight:800;
-}
-.secondary{background:var(--card2);color:white}
-.modal-box .primary{background:var(--cyan);color:#00101b}
-
-.viewer{
-  position:fixed;
-  inset:0;
-  z-index:500;
-  display:none;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  background:#000;
-  padding:15px;
-}
-.viewer.open{display:flex}
-.viewer img,.viewer video{
-  max-width:100%;
-  max-height:68vh;
-  object-fit:contain;
-}
-.viewer-top{
-  width:100%;
-  max-width:430px;
+.modal-title{
   display:flex;
+  justify-content:space-between;
   align-items:center;
-  gap:10px;
   margin-bottom:14px;
 }
-.viewer-top .info{flex:1}
-.viewer-top small{color:#aaa}
-.viewer-caption{margin-top:12px;text-align:center}
-.viewer-close{
-  position:absolute;
-  top:15px;right:15px;
-  width:38px;height:38px;
-  border:0;border-radius:50%;
-  background:#252525;color:white;
+.modal-title h3{margin:0}
+.close{
+  background:var(--panel2);
+  border:0;color:white;
+  border-radius:9px;
+  width:34px;height:34px;
 }
-.story-bars{
-  width:100%;
-  max-width:430px;
-  display:flex;
-  gap:4px;
-  margin-bottom:12px;
+.comment-row{
+  display:flex;gap:9px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
 }
-.story-bar{height:3px;flex:1;background:#555}
-.story-bar.done{background:white}
-
-@media(max-width:360px){
-  .wrap{padding:0 7px}
-  .logo{font-size:17px}
-  .actions button{font-size:9px}
+.comment-content{
+  background:var(--panel2);
+  padding:10px;
+  border-radius:12px;
+  flex:1;
+  overflow-wrap:anywhere;
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    transition:none!important;
-    animation:none!important;
-  }
+.comment-content strong{display:block;margin-bottom:5px}
+.comment-form{
+  display:flex;gap:8px;
+  margin-top:12px;
+}
+.comment-form input,.modal-input{
+  flex:1;min-width:0;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  padding:12px;
+  border-radius:11px;
+  outline:none;
+}
+#toast{
+  position:fixed;
+  bottom:80px;left:50%;
+  transform:translateX(-50%);
+  background:#302047;
+  color:white;
+  border:1px solid rgba(230,189,101,.4);
+  padding:11px 17px;
+  border-radius:12px;
+  z-index:200;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+#photoModal img{
+  width:100%;max-height:75vh;
+  object-fit:contain;
+}
+.hidden{display:none!important}
+@media(min-width:700px){
+  .container{padding-top:18px}
+  body{padding-bottom:80px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="logo" onclick="location.href='feed.html'">
-    JASON<span>BOOK</span> ✨
-    <small>MADE IN KINSHASA</small>
+<header class="topbar">
+  <div class="logo">JASON<span>BOOK</span> ✨</div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="ouvrirRecherche()" aria-label="Rechercher">⌕</button>
+    <button class="icon-btn" onclick="ouvrirNotifications()" aria-label="Notifications">♧<i class="dot" id="notificationDot"></i></button>
+    <button class="icon-btn" onclick="ouvrirMenu()" aria-label="Menu">☰</button>
   </div>
-  <button class="top-btn" onclick="location.href='recherche.html'">⌕</button>
-  <button class="top-btn" onclick="location.href='notifications.html'">
-    ♧ <span class="dot" id="dotNotifTop">0</span>
-  </button>
-  <button class="top-btn" onclick="ouvrirMenu()">☰</button>
 </header>
 
-<div class="overlay" id="overlay" onclick="fermerMenu()"></div>
+<main class="container">
 
-<aside class="menu" id="menu">
-  <div class="menu-head">
-    <div class="avatar" id="menuAvatar">?</div>
-    <div class="info">
-      <b id="menuNom">Chargement...</b>
-      <small id="menuVille"></small>
+  <section class="welcome">
+    <h2>Bienvenue sur JASONBOOK ✨</h2>
+    <p>Partage tes moments, découvre tes amis et reste connecté.</p>
+    <div class="made">MADE IN KINSHASA 🇨🇩</div>
+  </section>
+
+  <section class="stories" id="stories">
+    <div class="story" onclick="ajouterStory()">
+      <div class="story-ring"><div class="story-add">＋</div></div>
+      <span>Votre story</span>
     </div>
-    <button onclick="fermerMenu()">✕</button>
-  </div>
+    <div id="storiesList" style="display:flex;gap:12px"></div>
+  </section>
 
-  <div class="menu-title">MON COMPTE</div>
-  <button class="menu-item" onclick="aller('profil.html')"><span class="ico">👤</span>Mon profil</button>
-  <button class="menu-item" onclick="aller('profil.html?edit=1')"><span class="ico">✏️</span>Modifier mon profil</button>
-
-  <div class="menu-title">JASONBOOK</div>
-  <button class="menu-item" onclick="aller('feed.html')"><span class="ico">📰</span>Fil d'actualité</button>
-  <button class="menu-item" onclick="aller('favoris.html')"><span class="ico">⭐</span>Favoris</button>
-  <button class="menu-item" onclick="aller('booster.html')"><span class="ico">🚀</span>Booster</button>
-  <button class="menu-item" onclick="aller('lives.html')"><span class="ico">🔴</span>Lives</button>
-  <button class="menu-item" onclick="aller('recherche.html')"><span class="ico">🔍</span>Recherche</button>
-  <button class="menu-item" onclick="aller('marketplace.html')"><span class="ico">🛒</span>Boutique</button>
-  <button class="menu-item" onclick="aller('anniversaires.html')"><span class="ico">🎂</span>Anniversaires</button>
-
-  <div class="menu-title">RÉGLAGES</div>
-  <button class="menu-item" onclick="aller('parametres.html')"><span class="ico">⚙️</span>Paramètres</button>
-  <button class="menu-item" onclick="aller('bloques.html')"><span class="ico">🚫</span>Bloqués</button>
-  <button class="menu-item" onclick="aller('aide.html')"><span class="ico">❓</span>Aide</button>
-  <button class="menu-item" onclick="changerCompte()"><span class="ico">🔄</span>Changer de compte</button>
-  <button class="menu-item danger" onclick="seDeconnecter()"><span class="ico">🚪</span>Déconnexion</button>
-</aside>
-
-<main class="wrap">
-
-  <nav class="tabs">
-    <button class="active">✨ Pour toi</button>
-    <button onclick="aller('amis.html')">👥 Amis <span id="badgeAmisTop"></span></button>
-    <button onclick="aller('videos.html')">🎥 Vidéos</button>
-    <button onclick="aller('notifications.html')">🔔 Notifs <span id="badgeNotifTop"></span></button>
-    <button onclick="aller('messages.html')">💬 Messages <span id="badgeMsgTop"></span></button>
-  </nav>
-
-  <section class="stories" id="storiesRow">
-    <div class="story add" onclick="ouvrirAddStory()">
-      <div class="story-circle"><div class="story-inner">+</div></div>
-      <b>Ta story</b>
+  <section class="composer">
+    <div class="composer-top">
+      <div class="avatar" id="myAvatar">J</div>
+      <textarea id="postText" maxlength="3000" placeholder="Quoi de neuf aujourd'hui ?"></textarea>
+    </div>
+    <img id="photoPreview" alt="Aperçu de la photo">
+    <div class="composer-actions">
+      <div>
+        <label class="file-label" for="postPhoto">▧ Photo</label>
+        <input type="file" id="postPhoto" accept="image/*" hidden>
+        <button class="action-light" onclick="effacerPhoto()">✕</button>
+      </div>
+      <button class="primary" id="publishBtn" onclick="publierPost()">Publier</button>
     </div>
   </section>
 
-  <section class="create">
-    <div class="create-top">
-      <div class="avatar" id="myAvatar">?</div>
-      <input placeholder="Quoi de neuf ?" readonly onclick="aller('creer-post.html')">
-    </div>
-    <div class="create-actions">
-      <button onclick="aller('creer-post.html')">📷 Photo</button>
-      <button onclick="aller('creer-post.html')">🎥 Vidéo</button>
-      <button onclick="aller('creer-post.html')">✍️ Publier</button>
-    </div>
+  <div class="feed-heading">
+    <h3>Fil d'actualité</h3>
+    <span>Les dernières publications</span>
+  </div>
+
+  <section id="posts">
+    <div class="loader">Chargement des publications...</div>
   </section>
 
-  <div class="loading" id="loading">Chargement du fil...</div>
-  <div id="list"></div>
-
-  <div class="loading" id="moreLoading" style="display:none">
-    Chargement des publications suivantes...
+  <div id="loadMoreBox" class="hidden" style="text-align:center;padding:10px">
+    <button class="primary" onclick="chargerPlus()">Voir plus</button>
   </div>
 
-  <div class="empty" id="emptyBox" style="display:none">
-    <div style="font-size:40px">📝</div>
-    <h3>Aucune publication</h3>
-    <p>Sois le premier à publier sur JASONBOOK.</p>
-    <br>
-    <button onclick="aller('creer-post.html')">+ Créer une publication</button>
+  <div id="feedEnd" class="hidden empty">
+    Tu es à jour ! ✨
   </div>
-
-  <button id="loadMore" class="primary" style="width:100%;display:none;margin:12px 0" onclick="chargerPlus()">
-    Voir plus de publications
-  </button>
 
 </main>
 
-<nav class="bottom">
-  <button class="active" onclick="aller('feed.html')"><span>⌂</span>Accueil</button>
-  <button onclick="aller('amis.html')"><span>♧</span>Amis</button>
-  <button onclick="aller('creer-post.html')"><span class="centre">+</span></button>
-  <button onclick="aller('messages.html')"><span>▤</span>Messages</button>
-  <button onclick="aller('profil.html')"><span>♙</span>Moi</button>
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="aller('feed.html',this)"><span>⌂</span>Accueil</div>
+  <div class="nav-item" onclick="aller('amis.html',this)"><span>♧</span>Amis</div>
+  <div class="nav-item" onclick="aller('messages.html',this)"><span>✉</span>Messages</div>
+  <div class="nav-item" onclick="aller('notifications.html',this)"><span>♢</span>Alertes</div>
+  <div class="nav-item" onclick="aller('profil.html',this)"><span>◉</span>Profil</div>
 </nav>
 
-<!-- MODALE STORY -->
-<div class="modal" id="modalStory">
+<div class="modal" id="commentModal" onclick="fermerSiFond(event,'commentModal')">
   <div class="modal-box">
-    <h3>✨ Nouvelle story</h3>
-    <input id="storyFile" type="file" accept="image/*,video/*">
-    <textarea id="storyText" placeholder="Écris quelque chose..."></textarea>
-    <div id="storyPreview"></div>
-    <button class="primary" onclick="publierStory()">Publier</button>
-    <button class="secondary" onclick="fermerAddStory()">Annuler</button>
+    <div class="modal-title">
+      <h3>Commentaires</h3>
+      <button class="close" onclick="fermerModal('commentModal')">✕</button>
+    </div>
+    <div id="commentsList"></div>
+    <div class="comment-form">
+      <input id="commentInput" placeholder="Écrire un commentaire..." maxlength="1000">
+      <button class="primary" onclick="envoyerCommentaire()">Envoyer</button>
+    </div>
   </div>
 </div>
 
-<!-- VIEWER STORY -->
-<div class="viewer" id="viewerStory">
-  <button class="viewer-close" onclick="fermerViewerStory()">✕</button>
-  <div class="story-bars" id="barsStory"></div>
-  <div class="viewer-top">
-    <div class="avatar" id="vAv">?</div>
-    <div class="info"><b id="vNom"></b><small id="vDate"></small></div>
-  </div>
-  <img id="vImg" style="display:none">
-  <video id="vVideo" controls playsinline preload="none" style="display:none"></video>
-  <div class="viewer-caption" id="vCaption"></div>
-  <button class="secondary" onclick="repondreStory()" style="margin-top:15px;padding:11px;border:0;border-radius:12px;color:white">💬 Répondre</button>
-  <button class="secondary" id="btnDelStory" onclick="supprimerStory()" style="margin-top:8px;padding:11px;border:0;border-radius:12px;color:white">🗑️ Supprimer</button>
-</div>
-
-<!-- MODALE PARTAGE -->
-<div class="modal" id="modalPartage">
+<div class="modal" id="searchModal" onclick="fermerSiFond(event,'searchModal')">
   <div class="modal-box">
-    <h3>↗️ Partager une publication</h3>
-    <p id="partagePreview" style="font-size:12px;color:var(--muted);margin-bottom:10px"></p>
-    <textarea id="partageTexte" placeholder="Ajouter un message..."></textarea>
-    <button class="primary" onclick="confirmerPartage()">Partager sur mon fil</button>
-    <button class="secondary" onclick="fermerPartage()">Annuler</button>
+    <div class="modal-title">
+      <h3>Recherche</h3>
+      <button class="close" onclick="fermerModal('searchModal')">✕</button>
+    </div>
+    <input class="modal-input" id="searchInput" placeholder="Rechercher dans les publications..." oninput="rechercherPosts()">
+    <div id="searchResults"></div>
   </div>
 </div>
 
-<!-- MODALE LIKES / COMMENTAIRES -->
-<div class="modal" id="modalLikes">
+<div class="modal" id="menuModal" onclick="fermerSiFond(event,'menuModal')">
   <div class="modal-box">
-    <h3 id="titreLikes">❤️ Réactions</h3>
-    <p id="totalLikes" style="color:var(--muted);font-size:12px;margin-bottom:10px"></p>
-    <div id="listeLikes"></div>
-    <button class="secondary" onclick="fermerLikes()">Fermer</button>
+    <div class="modal-title">
+      <h3>Menu JASONBOOK</h3>
+      <button class="close" onclick="fermerModal('menuModal')">✕</button>
+    </div>
+    <div id="menuUser" style="padding:10px 0 17px"></div>
+    <button class="action-light" onclick="aller('profil.html')">◉ Mon profil</button><br>
+    <button class="action-light" onclick="aller('amis.html')">♧ Mes amis</button><br>
+    <button class="action-light" onclick="aller('messages.html')">✉ Messages</button><br>
+    <button class="action-light" onclick="aller('favoris.html')">☆ Mes favoris</button><br>
+    <button class="action-light" onclick="aller('parametres.html')">⚙ Paramètres</button><br>
+    <button class="action-light" onclick="deconnexion()">↪ Déconnexion</button>
   </div>
 </div>
+
+<div class="modal" id="photoModal" onclick="fermerModal('photoModal')">
+  <div class="modal-box" style="background:#080611">
+    <img id="bigPhoto" alt="Photo agrandie">
+  </div>
+</div>
+
+<div id="toast"></div>
 
 <script type="module">
-import {initializeApp,getApps}
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
- getDatabase,ref,onValue,set,remove,push,get,
- query,orderByChild,limitToLast,update
+  getDatabase, ref, get, set, push, update, remove,
+  query, orderByChild, limitToLast, onValue, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-/* FIREBASE */
-const firebaseConfig={
- apiKey:"AIzaSyA24pBo8mBWiZssPtep--MMBdB7c8_Lu4U",
- authDomain:"starlink-investit.firebaseapp.com",
- databaseURL:"https://starlink-investit-default-rtdb.firebaseio.com",
- projectId:"starlink-investit",
- storageBucket:"starlink-investit.firebasestorage.app",
- messagingSenderId:"807081599583",
- appId:"1:807081599583:web:e00ec3959bc4acdae031ea"
+/* =====================================
+   CONFIGURATION FIREBASE
+   Remplace ces valeurs par ta vraie
+   configuration Firebase.
+===================================== */
+
+const firebaseConfig = {
+  apiKey: "REMPLACE_PAR_TON_API_KEY",
+  authDomain: "starlink-investit.firebaseapp.com",
+  databaseURL: "https://starlink-investit-default-rtdb.firebaseio.com",
+  projectId: "starlink-investit",
+  storageBucket: "starlink-investit.firebasestorage.app",
+  messagingSenderId: "REMPLACE_PAR_TON_SENDER_ID",
+  appId: "REMPLACE_PAR_TON_APP_ID"
 };
 
-const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
-const db=getDatabase(app);
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
 
-const uid=localStorage.getItem("jasonbook_uid");
+const ROOT = "jasonbook";
+
+const uid = localStorage.getItem("jasonbook_uid");
+const nomLocal = localStorage.getItem("jasonbook_nom") || "Utilisateur";
+const photoLocal = localStorage.getItem("jasonbook_photo") || "";
 
 if(!uid){
- location.replace("index.html");
- throw new Error("Utilisateur non connecté");
+  location.href = "login.html";
 }
 
-const monNom=localStorage.getItem("jasonbook_nom")||"Jason";
-const maPhoto=localStorage.getItem("jasonbook_photo")||"";
-
-const $=id=>document.getElementById(id);
-
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function avatar(photo,nom){
- return photo
- ? `<img loading="lazy" decoding="async" src="${esc(photo)}" alt="">`
- : esc((nom||"?").charAt(0).toUpperCase());
-}
-
-function aller(page){
- location.href=page;
-}
-
-window.aller=aller;
-
-$("myAvatar").innerHTML=avatar(maPhoto,monNom);
-$("menuAvatar").innerHTML=avatar(maPhoto,monNom);
-$("menuNom").textContent=monNom;
-
-get(ref(db,"jasonbook/users/"+uid))
-.then(s=>{
- const u=s.val()||{};
- $("menuVille").textContent=(u.ville||"")+(u.pays?" • "+u.pays:"");
-})
-.catch(console.error);
-
-window.ouvrirMenu=()=>{
- $("menu").classList.add("open");
- $("overlay").classList.add("open");
+let monProfil = {
+  nom:nomLocal,
+  photo:photoLocal
 };
 
-window.fermerMenu=()=>{
- $("menu").classList.remove("open");
- $("overlay").classList.remove("open");
-};
+let postsData = [];
+let usersCache = {};
+let mesLikes = {};
+let mesFavoris = {};
+let storiesData = [];
+let dernierPost = null;
+let limitePosts = 20;
+let commentairePostId = null;
+let photoSelectionnee = null;
+let postsListenerActif = false;
 
-window.changerCompte=()=>{
- if(!confirm("Changer de compte ?"))return;
+const $ = id => document.getElementById(id);
 
- let comptes=[];
- try{
-  comptes=JSON.parse(localStorage.getItem("jasonbook_comptes")||"[]");
- }catch(e){}
-
- if(!comptes.some(c=>c.uid===uid)){
-  comptes.push({uid,nom:monNom,photo:maPhoto});
- }
-
- localStorage.setItem("jasonbook_comptes",JSON.stringify(comptes));
-
- ["jasonbook_uid","jasonbook_nom","jasonbook_photo"]
- .forEach(k=>localStorage.removeItem(k));
-
- location.href="index.html?changer=1";
-};
-
-window.seDeconnecter=()=>{
- if(!confirm("Se déconnecter de JASONBOOK ?"))return;
-
- ["jasonbook_uid","jasonbook_nom","jasonbook_photo"]
- .forEach(k=>localStorage.removeItem(k));
-
- sessionStorage.clear();
- location.href="index.html";
-};
-
-/* ÉTAT */
-let tousPosts=[];
-let visibles=20;
-let mesLikes=new Set();
-let mesFavoris=new Set();
-let commentairesParPost={};
-let commentairesActifs={};
-let postAPartager=null;
-let renderScheduled=false;
-const commentaireRefs={};
-
-function planifierRendu(){
- if(renderScheduled)return;
- renderScheduled=true;
- requestAnimationFrame(()=>{
-  renderScheduled=false;
-  rendrePosts();
- });
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
 
-/* AFFICHAGE POSTS */
-function rendrePosts(){
- const box=$("list");
- const fragment=document.createDocumentFragment();
+function toast(message){
+  const el=$("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.style.display="none",2500);
+}
 
- const posts=tousPosts.slice(0,visibles);
+function avatarHTML(photo,nom){
+  if(photo){
+    return `<img src="${safe(photo)}" loading="lazy" alt="">`;
+  }
+  return safe((nom||"J").trim().charAt(0).toUpperCase());
+}
 
- posts.forEach(p=>{
-  const id=esc(p.id);
-  const liked=mesLikes.has(p.id);
-  const fav=mesFavoris.has(p.id);
-  const coms=commentairesParPost[p.id]||[];
-  const auteur=esc(p.auteurUid||"");
-  const photo=p.photoUrl||p.image||"";
-  const video=p.videoUrl||"";
+function dateTexte(date){
+  if(!date)return "À l'instant";
+  const diff=Date.now()-Number(date);
+  if(diff<60000)return "À l'instant";
+  if(diff<3600000)return Math.floor(diff/60000)+" min";
+  if(diff<86400000)return Math.floor(diff/3600000)+" h";
+  return new Date(Number(date)).toLocaleDateString("fr-FR");
+}
 
-  const div=document.createElement("article");
-  div.className="post";
+function chemin(path){
+  return ref(db,ROOT+"/"+path);
+}
 
-  let media="";
+/* PROFIL UTILISATEUR */
 
-  if(photo||video){
-   media=`<div class="post-media">
-    ${photo?`<img src="${esc(photo)}" loading="lazy" decoding="async" alt="Publication">`:""}
-    ${video?`<video controls preload="none" playsinline src="${esc(video)}"></video>`:""}
-   </div>`;
+async function chargerMonProfil(){
+  try{
+    const snap=await get(chemin("users/"+uid));
+    if(snap.exists()){
+      const p=snap.val()||{};
+      monProfil.nom=p.nomComplet||p.nom||p.username||nomLocal;
+      monProfil.photo=p.photo||p.photoURL||photoLocal;
+    }
+  }catch(e){
+    console.warn("Profil:",e);
   }
 
-  const commentairesHtml=coms.slice(-5).map(c=>`
-   <div class="comment">
-    <div class="avatar">${avatar(c.photoAuteur||c.photo,c.nomAuteur||c.nom)}</div>
-    <div class="bubble">
-     <b>${esc(c.nomAuteur||c.nom||"Utilisateur")}</b>
-     <p>${esc(c.texte||"")}</p>
-    </div>
-   </div>
-  `).join("");
-
-  div.innerHTML=`
-   <div class="post-head">
-    <div class="avatar">${avatar(p.photoAuteur,p.nomAuteur)}</div>
-    <div class="info">
-     <b>${esc(p.nomAuteur||"Utilisateur")}</b>
-     <small>${esc(p.date||"")}</small>
-    </div>
-    ${p.auteurUid===uid
-     ? `<button onclick="supprimerPost('${id}')" style="background:none;border:0;color:#ff6b82">🗑️</button>`
-     : ""}
-   </div>
-
-   ${p.texte?`<div class="post-text">${esc(p.texte)}</div>`:""}
-   ${media}
-
-   <div class="counts">
-    <span onclick="voirLikes('${id}')">❤️ ${Number(p.likesCount||p.likes||0)} J'aime</span>
-    <span onclick="voirCommentaires('${id}')">💬 ${Number(p.commentairesCount||p.comments||0)} commentaires</span>
-    <span>↗️ ${Number(p.partagesCount||0)} partages</span>
-   </div>
-
-   <div class="actions">
-    <button class="${liked?"liked":""}" onclick="liker('${id}')">${liked?"❤️":"🤍"} J'aime</button>
-    <button onclick="toggleCommentaires('${id}')">💬 Commenter</button>
-    <button onclick="ouvrirPartage('${id}')">↗️ Partager</button>
-    <button class="${fav?"fav":""}" onclick="toggleFavori('${id}')">⭐</button>
-   </div>
-
-   <div class="comments ${commentairesActifs[p.id]?"open":""}" id="com-${id}">
-    <div>${commentairesHtml||'<p style="font-size:12px;color:var(--muted)">Aucun commentaire.</p>'}</div>
-    <div class="comment-input">
-     <input id="inputCom-${id}" placeholder="Écris un commentaire..." onkeydown="if(event.key==='Enter')envoyerCommentaire('${id}')">
-     <button onclick="envoyerCommentaire('${id}')">➤</button>
-    </div>
-   </div>
-  `;
-
-  const image=div.querySelector(".post-media img");
-  if(image){
-   image.addEventListener("click",()=>{
-    window.open(image.src,"_blank");
-   });
-  }
-
-  fragment.appendChild(div);
- });
-
- box.replaceChildren(fragment);
-
- $("loading").style.display="none";
- $("emptyBox").style.display=tousPosts.length?"none":"block";
- $("loadMore").style.display=tousPosts.length>visibles?"block":"none";
+  $("myAvatar").innerHTML=avatarHTML(monProfil.photo,monProfil.nom);
+  $("menuUser").innerHTML=
+    `<b>${safe(monProfil.nom)}</b><div style="color:var(--muted);font-size:11px;margin-top:4px">Membre JASONBOOK</div>`;
 }
 
-window.chargerPlus=()=>{
- visibles+=20;
- planifierRendu();
+/* UTILISATEURS : CACHE POUR LIMITER LES LECTURES */
+
+async function obtenirUtilisateur(id){
+  if(!id)return {};
+  if(usersCache[id])return usersCache[id];
+
+  try{
+    const snap=await get(chemin("users/"+id));
+    usersCache[id]=snap.exists()?snap.val():{};
+  }catch(e){
+    usersCache[id]={};
+  }
+
+  return usersCache[id];
+}
+
+/* LIKES ET FAVORIS : UN SEUL CHARGEMENT AU DÉPART */
+
+async function chargerMesInteractions(){
+  try{
+    const [likes,favs]=await Promise.all([
+      get(chemin("likes/"+uid)),
+      get(chemin("favoris/"+uid))
+    ]);
+
+    mesLikes=likes.exists()?likes.val()||{}:{};
+    mesFavoris=favs.exists()?favs.val()||{}:{};
+  }catch(e){
+    console.warn("Interactions:",e);
+  }
+}
+
+/* PUBLICATIONS */
+
+function demarrerFil(){
+  if(postsListenerActif)return;
+  postsListenerActif=true;
+
+  const postsQuery=query(
+    chemin("posts"),
+    orderByChild("date"),
+    limitToLast(limitePosts)
+  );
+
+  onValue(postsQuery,async snap=>{
+    const data=snap.val()||{};
+
+    postsData=Object.entries(data)
+      .map(([id,p])=>({id,...p}))
+      .sort((a,b)=>(Number(b.date)||0)-(Number(a.date)||0));
+
+    dernierPost=postsData.length
+      ?postsData[postsData.length-1].date
+      :null;
+
+    await rendrePosts();
+  },error=>{
+    console.error(error);
+    $("posts").innerHTML=
+      `<div class="empty"><b>Impossible de charger les publications</b>Vérifie ta connexion et les règles Firebase.</div>`;
+  });
+}
+
+async function rendrePosts(){
+  const zone=$("posts");
+
+  if(!postsData.length){
+    zone.innerHTML=
+      `<div class="empty"><b>Aucune publication pour le moment</b>Sois le premier à partager quelque chose !</div>`;
+    $("loadMoreBox").classList.add("hidden");
+    return;
+  }
+
+  const fragment=document.createDocumentFragment();
+
+  for(const post of postsData){
+    const auteurId=post.auteurUid||post.uid||post.userId;
+    const auteur=await obtenirUtilisateur(auteurId);
+
+    const nom=post.auteurNom||post.nom||auteur.nomComplet||auteur.nom||auteur.username||"Utilisateur";
+    const photo=post.auteurPhoto||auteur.photo||auteur.photoURL||"";
+    const texte=post.texte||post.contenu||"";
+    const image=post.image||post.photo||post.media||"";
+
+    const aime=!!mesLikes[post.id];
+    const favori=!!mesFavoris[post.id];
+
+    const card=document.createElement("article");
+    card.className="post";
+    card.dataset.postId=post.id;
+
+    let mediaHTML="";
+    if(typeof image==="string" && image.length>0){
+      mediaHTML=`<img class="post-media" src="${safe(image)}" loading="lazy" decoding="async" onclick="window.voirPhoto(this.src)" alt="Publication">`;
+    }
+
+    card.innerHTML=`
+      <div class="post-head">
+        <div class="avatar">${avatarHTML(photo,nom)}</div>
+        <div class="post-user">
+          <strong>${safe(nom)}</strong>
+          <small>${safe(dateTexte(post.date))}</small>
+        </div>
+        <button class="post-menu" onclick="window.menuPost('${safe(post.id)}')">⋮</button>
+      </div>
+      ${texte?`<div class="post-text">${safe(texte)}</div>`:""}
+      ${mediaHTML}
+      <div class="post-stats">
+        <span>♥ ${Number(post.likesCount||0)} J'aime</span>
+        <span>${Number(post.commentairesCount||0)} commentaires</span>
+      </div>
+      <div class="post-actions">
+        <button class="${aime?"active":""}" onclick="window.aimerPost('${safe(post.id)}')">${aime?"♥":"♡"} J'aime</button>
+        <button onclick="window.ouvrirCommentaires('${safe(post.id)}')">▢ Commenter</button>
+        <button class="${favori?"active":""}" onclick="window.favoriserPost('${safe(post.id)}')">☆ Enregistrer</button>
+        <button onclick="window.partagerPost('${safe(post.id)}')">↗</button>
+      </div>
+    `;
+
+    fragment.appendChild(card);
+  }
+
+  zone.replaceChildren(fragment);
+  $("loadMoreBox").classList.remove("hidden");
+}
+
+/* CHARGEMENT PROGRESSIF */
+
+window.chargerPlus=async function(){
+  limitePosts+=15;
+  postsListenerActif=false;
+  demarrerFil();
 };
 
-window.toggleCommentaires=id=>{
- commentairesActifs[id]=!commentairesActifs[id];
- const el=$("com-"+id);
- if(el)el.classList.toggle("open",commentairesActifs[id]);
+/* CRÉATION DE PUBLICATION */
+
+$("postPhoto").addEventListener("change",async event=>{
+  const file=event.target.files?.[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+    toast("Choisis une image.");
+    return;
+  }
+
+  if(file.size>8*1024*1024){
+    toast("Image trop lourde : maximum 8 Mo.");
+    event.target.value="";
+    return;
+  }
+
+  try{
+    photoSelectionnee=await compresserImage(file);
+    $("photoPreview").src=photoSelectionnee;
+    $("photoPreview").style.display="block";
+  }catch(e){
+    toast("Impossible de lire cette image.");
+  }
+});
+
+function compresserImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+
+    reader.onerror=reject;
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=1200;
+        const ratio=Math.min(1,max/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+
+        canvas.width=Math.round(img.width*ratio);
+        canvas.height=Math.round(img.height*ratio);
+
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+        resolve(canvas.toDataURL("image/jpeg",0.68));
+      };
+      img.onerror=reject;
+      img.src=reader.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+window.effacerPhoto=function(){
+  photoSelectionnee=null;
+  $("postPhoto").value="";
+  $("photoPreview").removeAttribute("src");
+  $("photoPreview").style.display="none";
 };
 
-function compter(n){return Math.max(0,Number(n)||0);}
+window.publierPost=async function(){
+  const texte=$("postText").value.trim();
+
+  if(!texte && !photoSelectionnee){
+    toast("Écris quelque chose ou ajoute une photo.");
+    return;
+  }
+
+  const btn=$("publishBtn");
+  btn.disabled=true;
+  btn.textContent="Publication...";
+
+  try{
+    const nouveau={
+      auteurUid:uid,
+      auteurNom:monProfil.nom,
+      auteurPhoto:monProfil.photo||"",
+      texte,
+      image:photoSelectionnee||"",
+      date:Date.now(),
+      likesCount:0,
+      commentairesCount:0
+    };
+
+    await set(push(chemin("posts")),nouveau);
+
+    $("postText").value="";
+    window.effacerPhoto();
+    toast("Publication envoyée avec succès !");
+  }catch(e){
+    console.error(e);
+    toast("Erreur lors de la publication.");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Publier";
+  }
+};
 
 /* LIKES */
-window.liker=async id=>{
- const p=tousPosts.find(x=>x.id===id);
- if(!p)return;
 
- const liked=mesLikes.has(id);
- const postLike=ref(db,"jasonbook/likes/"+id+"/"+uid);
- const userLike=ref(db,"jasonbook/likes/"+uid+"/"+id);
+window.aimerPost=async function(id){
+  const aime=!!mesLikes[id];
+  const nouveau=!aime;
 
- const ancien=compter(p.likesCount||p.likes);
+  try{
+    await Promise.all([
+      nouveau
+        ?set(chemin("likes/"+uid+"/"+id),true)
+        :remove(chemin("likes/"+uid+"/"+id)),
 
- try{
-  if(liked){
-   await Promise.all([remove(postLike),remove(userLike)]);
-   await update(ref(db,"jasonbook/posts/"+id),{
-    likesCount:Math.max(0,ancien-1),
-    likes:Math.max(0,ancien-1)
-   });
-  }else{
-   await Promise.all([
-    set(postLike,{
-     uid,nom:monNom,photo:maPhoto,
-     date:new Date().toLocaleString(),
-     timestamp:Date.now()
-    }),
-    set(userLike,true)
-   ]);
+      nouveau
+        ?set(chemin("likes/"+id+"/"+uid),true)
+        :remove(chemin("likes/"+id+"/"+uid))
+    ]);
 
-   await update(ref(db,"jasonbook/posts/"+id),{
-    likesCount:ancien+1,
-    likes:ancien+1
-   });
+    mesLikes[id]=nouveau||undefined;
 
-   if(p.auteurUid!==uid){
-    const n=push(ref(db,"jasonbook/notifications/"+p.auteurUid));
-    await set(n,{
-     type:"like",
-     texte:monNom+" a aimé ta publication",
-     deUid:uid,deNom:monNom,
-     date:new Date().toLocaleString(),
-     timestamp:Date.now(),lu:false
-    });
-   }
+    const post=postsData.find(p=>p.id===id);
+    if(post){
+      const count=Math.max(0,Number(post.likesCount||0)+(nouveau?1:-1));
+      await update(chemin("posts/"+id),{likesCount:count});
+    }
+
+    await rendrePosts();
+  }catch(e){
+    console.error(e);
+    toast("Impossible de modifier le like.");
   }
- }catch(e){
-  console.error(e);
-  alert("Impossible de modifier le like.");
- }
 };
 
 /* FAVORIS */
-window.toggleFavori=async id=>{
- const r=ref(db,"jasonbook/favoris/"+uid+"/"+id);
 
- try{
-  if(mesFavoris.has(id))await remove(r);
-  else await set(r,{postId:id,timestamp:Date.now()});
- }catch(e){
-  console.error(e);
-  alert("Erreur favoris.");
- }
+window.favoriserPost=async function(id){
+  const existe=!!mesFavoris[id];
+
+  try{
+    if(existe){
+      await remove(chemin("favoris/"+uid+"/"+id));
+      delete mesFavoris[id];
+      toast("Retiré des favoris.");
+    }else{
+      await set(chemin("favoris/"+uid+"/"+id),true);
+      mesFavoris[id]=true;
+      toast("Ajouté aux favoris.");
+    }
+
+    await rendrePosts();
+  }catch(e){
+    toast("Erreur favoris.");
+  }
 };
 
-/* COMMENTAIRES */
-window.envoyerCommentaire=async id=>{
- const input=$("inputCom-"+id);
- if(!input)return;
+/* COMMENTAIRES : CHARGÉS UNIQUEMENT À L'OUVERTURE */
 
- const texte=input.value.trim();
- if(!texte)return;
+window.ouvrirCommentaires=async function(id){
+  commentairePostId=id;
+  $("commentModal").classList.add("show");
+  $("commentsList").innerHTML='<div class="loader">Chargement...</div>';
 
- const p=tousPosts.find(x=>x.id===id);
- if(!p)return;
+  try{
+    const snap=await get(
+      query(
+        chemin("commentaires/"+id),
+        orderByChild("date"),
+        limitToLast(30)
+      )
+    );
 
- input.disabled=true;
+    const data=snap.val()||{};
+    const commentaires=Object.entries(data)
+      .map(([key,value])=>({id:key,...value}))
+      .sort((a,b)=>(Number(a.date)||0)-(Number(b.date)||0));
 
- try{
-  const r=push(ref(db,"jasonbook/commentaires/"+id));
+    if(!commentaires.length){
+      $("commentsList").innerHTML='<div class="empty">Aucun commentaire pour le moment.</div>';
+      return;
+    }
 
-  await set(r,{
-   auteurUid:uid,
-   nomAuteur:monNom,
-   photoAuteur:maPhoto,
-   texte,
-   date:new Date().toLocaleString(),
-   timestamp:Date.now()
-  });
+    const fragment=document.createDocumentFragment();
 
-  await update(ref(db,"jasonbook/posts/"+id),{
-   commentairesCount:compter(p.commentairesCount)+1
-  });
+    for(const c of commentaires){
+      const nom=c.nom||c.auteurNom||"Utilisateur";
+      const item=document.createElement("div");
+      item.className="comment-row";
+      item.innerHTML=`
+        <div class="avatar">${safe(nom.charAt(0).toUpperCase())}</div>
+        <div class="comment-content">
+          <strong>${safe(nom)}</strong>
+          ${safe(c.texte||c.message||"")}
+          <div style="font-size:10px;color:var(--muted);margin-top:6px">${safe(dateTexte(c.date))}</div>
+        </div>
+      `;
+      fragment.appendChild(item);
+    }
 
-  if(p.auteurUid!==uid){
-   const n=push(ref(db,"jasonbook/notifications/"+p.auteurUid));
-   await set(n,{
-    type:"commentaire",
-    texte:monNom+" a commenté ta publication",
-    deUid:uid,deNom:monNom,
-    date:new Date().toLocaleString(),
-    timestamp:Date.now(),lu:false
-   });
+    $("commentsList").replaceChildren(fragment);
+  }catch(e){
+    $("commentsList").innerHTML='<div class="empty">Erreur de chargement.</div>';
   }
+};
 
-  input.value="";
- }catch(e){
-  console.error(e);
-  alert("Erreur commentaire.");
- }finally{
-  input.disabled=false;
- }
+window.envoyerCommentaire=async function(){
+  const texte=$("commentInput").value.trim();
+
+  if(!texte || !commentairePostId)return;
+
+  try{
+    const nouveau={
+      uid,
+      nom:monProfil.nom,
+      photo:monProfil.photo||"",
+      texte,
+      date:Date.now()
+    };
+
+    await set(push(chemin("commentaires/"+commentairePostId)),nouveau);
+
+    const post=postsData.find(p=>p.id===commentairePostId);
+    if(post){
+      const count=Number(post.commentairesCount||0)+1;
+      await update(chemin("posts/"+commentairePostId),{commentairesCount:count});
+    }
+
+    $("commentInput").value="";
+    window.ouvrirCommentaires(commentairePostId);
+  }catch(e){
+    toast("Impossible d'envoyer le commentaire.");
+  }
 };
 
 /* PARTAGE */
-window.ouvrirPartage=id=>{
- postAPartager=tousPosts.find(x=>x.id===id);
- if(!postAPartager)return;
 
- $("partagePreview").textContent=
- "Publication de "+postAPartager.nomAuteur;
+window.partagerPost=async function(id){
+  const url=location.origin+location.pathname+"?post="+encodeURIComponent(id);
 
- $("partageTexte").value="";
- $("modalPartage").classList.add("open");
+  try{
+    if(navigator.share){
+      await navigator.share({
+        title:"JASONBOOK",
+        text:"Regarde cette publication sur JASONBOOK ✨",
+        url
+      });
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(url);
+      toast("Lien copié !");
+    }else{
+      toast("Partage non disponible.");
+    }
+  }catch(e){}
 };
 
-window.fermerPartage=()=>{
- $("modalPartage").classList.remove("open");
- postAPartager=null;
-};
+/* MENU D'UNE PUBLICATION */
 
-window.confirmerPartage=async()=>{
- if(!postAPartager)return;
+window.menuPost=async function(id){
+  const post=postsData.find(p=>p.id===id);
+  if(!post)return;
 
- const original=postAPartager;
- const texte=$("partageTexte").value.trim();
+  const auteurId=post.auteurUid||post.uid||post.userId;
 
- try{
-  const r=push(ref(db,"jasonbook/posts"));
+  if(auteurId!==uid){
+    toast("Publication de "+(post.auteurNom||"cet utilisateur"));
+    return;
+  }
 
-  await set(r,{
-   auteurUid:uid,
-   nomAuteur:monNom,
-   photoAuteur:maPhoto,
-   texte:texte+"\n"+(original.texte||""),
-   photoUrl:original.photoUrl||original.image||"",
-   videoUrl:original.videoUrl||"",
-   date:new Date().toLocaleString(),
-   timestamp:Date.now(),
-   likesCount:0,
-   commentairesCount:0,
-   partagesCount:0,
-   partageDe:original.id,
-   partageDeNom:original.nomAuteur||""
-  });
+  if(!confirm("Supprimer cette publication ?"))return;
 
-  await update(ref(db,"jasonbook/posts/"+original.id),{
-   partagesCount:compter(original.partagesCount)+1
-  });
-
-  fermerPartage();
- }catch(e){
-  console.error(e);
-  alert("Erreur partage.");
- }
-};
-
-/* SUPPRESSION */
-window.supprimerPost=async id=>{
- if(!confirm("Supprimer cette publication ?"))return;
-
- try{
-  await remove(ref(db,"jasonbook/posts/"+id));
- }catch(e){
-  alert("Impossible de supprimer.");
- }
-};
-
-/* LIKES ET COMMENTAIRES EN MODALE */
-window.voirLikes=async id=>{
- $("titreLikes").textContent="❤️ Personnes qui ont aimé";
- $("listeLikes").textContent="Chargement...";
- $("modalLikes").classList.add("open");
-
- try{
-  const s=await get(ref(db,"jasonbook/likes/"+id));
-  const d=s.val()||{};
-
-  const arr=Object.values(d);
-  $("totalLikes").textContent=arr.length+" personnes";
-
-  $("listeLikes").innerHTML=arr.map(x=>`
-   <div style="padding:10px;border-bottom:1px solid var(--line)">
-    <b>${esc(x.nom||"Utilisateur")}</b>
-   </div>
-  `).join("")||"Aucun like.";
- }catch(e){
-  $("listeLikes").textContent="Erreur.";
- }
-};
-
-window.voirCommentaires=async id=>{
- $("titreLikes").textContent="💬 Commentaires";
- $("listeLikes").textContent="Chargement...";
- $("modalLikes").classList.add("open");
-
- try{
-  const s=await get(query(
-   ref(db,"jasonbook/commentaires/"+id),
-   orderByChild("timestamp"),
-   limitToLast(30)
-  ));
-
-  const d=s.val()||{};
-  const arr=Object.values(d);
-
-  $("totalLikes").textContent=arr.length+" commentaires";
-
-  $("listeLikes").innerHTML=arr.map(c=>`
-   <div style="padding:10px;border-bottom:1px solid var(--line)">
-    <b>${esc(c.nomAuteur||"Utilisateur")}</b>
-    <p style="font-size:13px;margin-top:4px">${esc(c.texte)}</p>
-   </div>
-  `).join("")||"Aucun commentaire.";
- }catch(e){
-  $("listeLikes").textContent="Erreur.";
- }
-};
-
-window.fermerLikes=()=>{
- $("modalLikes").classList.remove("open");
+  try{
+    await remove(chemin("posts/"+id));
+    toast("Publication supprimée.");
+  }catch(e){
+    toast("Suppression impossible.");
+  }
 };
 
 /* STORIES */
-let stories=[];
-let groupeStory=[];
-let groupeIndex=0;
-let storyIndex=0;
-let storyTimer=null;
-let mediaTempStory="";
 
-window.ouvrirAddStory=()=>{
- $("modalStory").classList.add("open");
-};
+async function chargerStories(){
+  try{
+    const snap=await get(
+      query(
+        chemin("stories"),
+        orderByChild("date"),
+        limitToLast(30)
+      )
+    );
 
-window.fermerAddStory=()=>{
- $("modalStory").classList.remove("open");
-};
+    const data=snap.val()||{};
+    storiesData=Object.entries(data)
+      .map(([id,s])=>({id,...s}))
+      .filter(s=>Date.now()-Number(s.date||0)<86400000)
+      .sort((a,b)=>(Number(b.date)||0)-(Number(a.date)||0));
 
-$("storyFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
+    const zone=$("storiesList");
+    zone.innerHTML="";
 
- if(file.size>5*1024*1024){
-  alert("Fichier trop lourd. Maximum 5 Mo.");
-  e.target.value="";
-  return;
- }
+    const fragment=document.createDocumentFragment();
 
- const reader=new FileReader();
- reader.onload=ev=>{
-  mediaTempStory=ev.target.result;
-  $("storyPreview").innerHTML=file.type.startsWith("video")
-   ? "<p>Vidéo sélectionnée</p>"
-   : `<img style="width:100%;border-radius:12px;margin-top:10px" src="${mediaTempStory}">`;
- };
- reader.readAsDataURL(file);
-});
+    for(const story of storiesData){
+      const nom=story.nom||"Utilisateur";
+      const item=document.createElement("div");
+      item.className="story";
 
-window.publierStory=async()=>{
- if(!mediaTempStory){
-  alert("Choisis une photo ou vidéo.");
-  return;
- }
+      const image=story.image||story.media||"";
 
- try{
-  const r=push(ref(db,"jasonbook/stories"));
-  const file=$("storyFile").files[0];
+      item.innerHTML=`
+        <div class="story-ring">
+          ${image
+            ?`<img src="${safe(image)}" loading="lazy" alt="">`
+            :`<div class="letter">${safe(nom.charAt(0))}</div>`}
+        </div>
+        <span>${safe(nom.slice(0,10))}</span>
+      `;
 
-  await set(r,{
-   id:r.key,
-   media:mediaTempStory,
-   type:file.type.startsWith("video")?"video":"photo",
-   texte:$("storyText").value.trim(),
-   auteurUid:uid,
-   auteurNom:monNom,
-   photoAuteur:maPhoto,
-   date:new Date().toLocaleString(),
-   timestamp:Date.now(),
-   expire:Date.now()+86400000
-  });
+      item.onclick=()=>voirStory(story);
+      fragment.appendChild(item);
+    }
 
-  mediaTempStory="";
-  $("storyFile").value="";
-  $("storyText").value="";
-  $("storyPreview").innerHTML="";
-  fermerAddStory();
-  alert("Story publiée !");
- }catch(e){
-  console.error(e);
-  alert("Erreur publication story.");
- }
-};
-
-function grouperStories(){
- const map={};
-
- stories.forEach(s=>{
-  if(!map[s.auteurUid])map[s.auteurUid]=[];
-  map[s.auteurUid].push(s);
- });
-
- groupeStory=Object.values(map);
-
- groupeStory.forEach(g=>
-  g.sort((a,b)=>(a.timestamp||0)-(b.timestamp||0))
- );
-}
-
-function rendreStories(){
- const row=$("storiesRow");
- row.innerHTML=`
- <div class="story add" onclick="ouvrirAddStory()">
-  <div class="story-circle"><div class="story-inner">+</div></div>
-  <b>Ta story</b>
- </div>`;
-
- groupeStory.forEach((g,i)=>{
-  const s=g[g.length-1];
-
-  const div=document.createElement("div");
-  div.className="story";
-
-  div.innerHTML=`
-   <div class="story-circle">
-    <div class="story-inner">
-     ${s.photoAuteur
-      ? `<img src="${esc(s.photoAuteur)}" loading="lazy">`
-      : esc((s.auteurNom||"?").charAt(0))}
-    </div>
-   </div>
-   <b>${esc(s.auteurNom||"Utilisateur")}</b>
-  `;
-
-  div.onclick=()=>ouvrirViewerStory(i,0);
-  row.appendChild(div);
- });
-}
-
-function afficherStory(){
- const g=groupeStory[groupeIndex];
- if(!g)return;
-
- const s=g[storyIndex];
- if(!s)return;
-
- $("vAv").innerHTML=avatar(s.photoAuteur,s.auteurNom);
- $("vNom").textContent=s.auteurNom||"Utilisateur";
- $("vDate").textContent=s.date||"";
- $("vCaption").textContent=s.texte||"";
- $("btnDelStory").style.display=s.auteurUid===uid?"block":"none";
-
- const img=$("vImg");
- const vid=$("vVideo");
-
- clearTimeout(storyTimer);
-
- if(s.type==="video"){
-  img.style.display="none";
-  vid.style.display="block";
-  vid.src=s.media;
-  vid.play().catch(()=>{});
- }else{
-  vid.pause();
-  vid.removeAttribute("src");
-  vid.style.display="none";
-  img.style.display="block";
-  img.src=s.media;
- }
-
- $("barsStory").innerHTML=g.map((_,i)=>
-  `<div class="story-bar ${i<=storyIndex?"done":""}"></div>`
- ).join("");
-
- storyTimer=setTimeout(storySuiv,5000);
-}
-
-window.ouvrirViewerStory=(gi,si)=>{
- groupeIndex=gi;
- storyIndex=si;
- $("viewerStory").classList.add("open");
- afficherStory();
-};
-
-window.fermerViewerStory=()=>{
- clearTimeout(storyTimer);
- $("viewerStory").classList.remove("open");
- $("vVideo").pause();
- $("vVideo").removeAttribute("src");
-};
-
-window.storySuiv=()=>{
- const g=groupeStory[groupeIndex];
- if(!g)return;
-
- if(storyIndex<g.length-1){
-  storyIndex++;
-  afficherStory();
- }else if(groupeIndex<groupeStory.length-1){
-  groupeIndex++;
-  storyIndex=0;
-  afficherStory();
- }else{
-  fermerViewerStory();
- }
-};
-
-window.storyPrec=()=>{
- if(storyIndex>0){
-  storyIndex--;
-  afficherStory();
- }
-};
-
-window.repondreStory=()=>{
- const s=groupeStory[groupeIndex]?.[storyIndex];
- if(s)location.href="messages.html?uid="+encodeURIComponent(s.auteurUid);
-};
-
-window.supprimerStory=async()=>{
- const s=groupeStory[groupeIndex]?.[storyIndex];
- if(!s||s.auteurUid!==uid)return;
- if(!confirm("Supprimer cette story ?"))return;
-
- try{
-  await remove(ref(db,"jasonbook/stories/"+s.id));
-  fermerViewerStory();
- }catch(e){
-  alert("Erreur suppression.");
- }
-};
-
-/* FIREBASE POSTS */
-const postsQuery=query(
- ref(db,"jasonbook/posts"),
- orderByChild("timestamp"),
- limitToLast(40)
-);
-
-const unsubPosts=onValue(postsQuery,s=>{
- const d=s.val()||{};
-
- tousPosts=Object.entries(d)
-  .map(([id,p])=>({id,...p}))
-  .sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
-
- visibles=20;
-
- actualiserEcouteursCommentaires();
- planifierRendu();
-
-},e=>{
- console.error(e);
- $("loading").textContent="Erreur de chargement.";
-});
-
-function actualiserEcouteursCommentaires(){
- const ids=new Set(tousPosts.slice(0,visibles).map(p=>p.id));
-
- Object.keys(commentaireRefs).forEach(id=>{
-  if(!ids.has(id)){
-   commentaireRefs[id]();
-   delete commentaireRefs[id];
-   delete commentairesParPost[id];
+    zone.appendChild(fragment);
+  }catch(e){
+    console.warn("Stories:",e);
   }
- });
+}
 
- ids.forEach(id=>{
-  if(commentaireRefs[id])return;
+window.ajouterStory=async function(){
+  const choix=document.createElement("input");
+  choix.type="file";
+  choix.accept="image/*";
 
-  const q=query(
-   ref(db,"jasonbook/commentaires/"+id),
-   orderByChild("timestamp"),
-   limitToLast(10)
+  choix.onchange=async()=>{
+    const file=choix.files?.[0];
+    if(!file)return;
+
+    if(file.size>5*1024*1024){
+      toast("Image trop lourde. Maximum 5 Mo.");
+      return;
+    }
+
+    try{
+      const image=await compresserImage(file);
+
+      await set(push(chemin("stories")),{
+        uid,
+        nom:monProfil.nom,
+        photo:monProfil.photo||"",
+        image,
+        date:Date.now()
+      });
+
+      toast("Story publiée !");
+      chargerStories();
+    }catch(e){
+      toast("Impossible de publier la story.");
+    }
+  };
+
+  choix.click();
+};
+
+function voirStory(story){
+  const image=story.image||story.media||"";
+  if(!image)return;
+
+  $("bigPhoto").src=image;
+  $("photoModal").classList.add("show");
+}
+
+/* RECHERCHE LOCALE */
+
+window.ouvrirRecherche=function(){
+  $("searchModal").classList.add("show");
+  $("searchInput").focus();
+};
+
+window.rechercherPosts=function(){
+  const terme=$("searchInput").value.trim().toLowerCase();
+  const zone=$("searchResults");
+
+  if(!terme){
+    zone.innerHTML="";
+    return;
+  }
+
+  const resultats=postsData.filter(p=>
+    String(p.texte||p.contenu||"").toLowerCase().includes(terme) ||
+    String(p.auteurNom||p.nom||"").toLowerCase().includes(terme)
   );
 
-  commentaireRefs[id]=onValue(q,s=>{
-   const d=s.val()||{};
-   commentairesParPost[id]=Object.entries(d)
-    .map(([key,c])=>({id:key,...c}))
-    .sort((a,b)=>(a.timestamp||0)-(b.timestamp||0));
+  if(!resultats.length){
+    zone.innerHTML='<div class="empty">Aucun résultat dans les publications chargées.</div>';
+    return;
+  }
 
-   planifierRendu();
-  });
- });
+  zone.innerHTML=resultats.map(p=>`
+    <div class="section-card" style="padding:12px">
+      <b>${safe(p.auteurNom||p.nom||"Utilisateur")}</b>
+      <p>${safe(p.texte||p.contenu||"")}</p>
+    </div>
+  `).join("");
+};
+
+/* NOTIFICATIONS */
+
+async function chargerNotifications(){
+  try{
+    const snap=await get(chemin("notifications/"+uid));
+    const data=snap.val()||{};
+
+    const nonLues=Object.values(data).filter(n=>!n.lu).length;
+    $("notificationDot").style.display=nonLues?"block":"none";
+  }catch(e){}
 }
 
-onValue(ref(db,"jasonbook/likes/"+uid),s=>{
- const d=s.val()||{};
- mesLikes=new Set(Object.keys(d));
- planifierRendu();
-});
+window.ouvrirNotifications=function(){
+  aller("notifications.html");
+};
 
-onValue(ref(db,"jasonbook/favoris/"+uid),s=>{
- const d=s.val()||{};
- mesFavoris=new Set(Object.keys(d));
- planifierRendu();
-});
+/* NAVIGATION ET MODALES */
 
-/* BADGES */
-function badge(id,n){
- const el=$(id);
- if(el)el.textContent=n>0?"("+n+")":"";
+window.aller=function(page,element){
+  location.href=page;
+};
+
+window.ouvrirMenu=function(){
+  $("menuModal").classList.add("show");
+};
+
+window.fermerModal=function(id){
+  $(id).classList.remove("show");
+};
+
+window.fermerSiFond=function(event,id){
+  if(event.target.id===id)fermerModal(id);
+};
+
+window.voirPhoto=function(src){
+  $("bigPhoto").src=src;
+  $("photoModal").classList.add("show");
+};
+
+window.deconnexion=async function(){
+  if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
+
+  localStorage.removeItem("jasonbook_uid");
+  localStorage.removeItem("jasonbook_nom");
+  localStorage.removeItem("jasonbook_photo");
+
+  location.href="login.html";
+};
+
+/* INITIALISATION */
+
+async function initialiser(){
+  try{
+    await chargerMonProfil();
+    await chargerMesInteractions();
+
+    demarrerFil();
+
+    chargerStories();
+    chargerNotifications();
+
+  }catch(e){
+    console.error("Initialisation:",e);
+    toast("Une erreur est survenue au chargement.");
+  }
 }
 
-onValue(ref(db,"jasonbook/demandes/"+uid),s=>{
- const d=s.val()||{};
- badge("badgeAmisTop",Object.keys(d).length);
-});
+initialiser();
 
-onValue(ref(db,"jasonbook/notifications/"+uid),s=>{
- const d=s.val()||{};
- let n=0;
-
- Object.values(d).forEach(x=>{
-  if(x&&!x.lu)n++;
- });
-
- badge("badgeNotifTop",n);
-
- const dot=$("dotNotifTop");
- dot.style.display=n?"flex":"none";
- dot.textContent=n>99?"99+":n;
-});
-
-onValue(ref(db,"jasonbook/messages"),s=>{
- const d=s.val()||{};
- let n=0;
-
- Object.values(d).forEach(chat=>{
-  if(!chat||typeof chat!=="object")return;
-
-  Object.values(chat).forEach(m=>{
-   if(m&&(m.destinataireUid===uid||m.pour===uid)&&!m.lu)n++;
-  });
- });
-
- badge("badgeMsgTop",n);
-});
-
-/* STORIES FIREBASE */
-const storiesQuery=query(
- ref(db,"jasonbook/stories"),
- orderByChild("expire"),
- limitToLast(50)
-);
-
-onValue(storiesQuery,s=>{
- const d=s.val()||{};
- const now=Date.now();
-
- stories=Object.entries(d)
-  .map(([id,x])=>({id,...x}))
-  .filter(x=>x.expire>now);
-
- grouperStories();
- rendreStories();
-
-},e=>console.error("Stories:",e));
-
-/* NETTOYAGE */
-window.addEventListener("pagehide",()=>{
- Object.values(commentaireRefs).forEach(fn=>fn());
-});
 </script>
-
 </body>
 </html>
